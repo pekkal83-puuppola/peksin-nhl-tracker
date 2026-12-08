@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: peksin-nhl-tracker
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 180 app:app
+    healthCheckPath: /health
